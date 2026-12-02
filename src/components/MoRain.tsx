@@ -53,6 +53,7 @@ export function MoControls() {
         <HStack spacing={1} justify="center">
             <Box
                 as="button"
+                data-track="Spawn more mos"
                 onClick={spawnBatch}
                 position="relative"
                 overflow="hidden"
@@ -79,6 +80,7 @@ export function MoControls() {
             </Box>
             <IconButton
                 aria-label="Toggle loop"
+                data-track={looping ? "Mo loop: turn off" : "Mo loop: turn on"}
                 icon={<FiRepeat />}
                 onClick={toggleLoop}
                 size="xs"

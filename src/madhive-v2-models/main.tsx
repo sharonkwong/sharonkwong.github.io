@@ -1,6 +1,7 @@
 import { Box, ChakraProvider, Flex, Grid, Spinner, Text, extendTheme } from "@chakra-ui/react";
 import React, { useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
+import { startAnalytics } from "../analytics/track";
 import { DataTable, Label, MONO, Panel, SectionTitle, T } from "../madhive-v2/ui";
 import type { Column } from "../madhive-v2/ui";
 
@@ -713,6 +714,8 @@ function Page() {
     </Box>
   );
 }
+
+startAnalytics();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

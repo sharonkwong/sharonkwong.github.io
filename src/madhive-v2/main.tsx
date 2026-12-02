@@ -1,6 +1,7 @@
 import { Box, ChakraProvider, Flex, Spinner, Text, extendTheme } from "@chakra-ui/react";
 import React, { useState } from "react";
 import ReactDOM from "react-dom/client";
+import { startAnalytics } from "../analytics/track";
 import Converts from "./Converts";
 import Creatives from "./Creatives";
 import Delivery from "./Delivery";
@@ -96,6 +97,8 @@ function Page() {
     </Box>
   );
 }
+
+startAnalytics();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

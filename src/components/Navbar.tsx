@@ -33,6 +33,7 @@ export default function Navbar() {
                             offset={-80}
                         >
                             <Button
+                                data-track={`Nav: ${navItem.label}`}
                                 variant="ghost"
                                 size="sm"
                                 fontWeight="500"

@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// Analytics events for sharonkwong.com (written by src/analytics/track.ts,
+// read by the /analytics dashboard). Anyone may create a well-formed event;
+// only the owner, signed in with Google, may read them; nobody may update or
+// delete. Every other path is denied by default.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Keep in sync with OWNER_EMAIL in src/analytics/config.ts.
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'sharonjkwong@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isString(d, key, maxLength) {
+      return d[key] is string && d[key].size() <= maxLength;
+    }
+
+    function hasExactly(d, keys) {
+      return d.keys().hasAll(keys) && d.keys().hasOnly(keys);
+    }
+
+    function isPageview(d) {
+      return hasExactly(d, ['type', 'ts', 'path', 'vid', 'first', 'ref', 'device'])
+        && d.type == 'pageview'
+        && d.first is bool
+        && isString(d, 'ref', 255)
+        && d.device in ['mobile', 'desktop'];
+    }
+
+    function isClick(d) {
+      return hasExactly(d, ['type', 'ts', 'path', 'vid', 'label', 'href', 'n'])
+        && d.type == 'click'
+        && isString(d, 'label', 100)
+        && isString(d, 'href', 300)
+        && d.n is int && d.n >= 1 && d.n <= 100;
+    }
+
+    match /events/{eventId} {
+      allow read: if isOwner();
+      // ts must be the server's clock (the tracker sets it with a
+      // REQUEST_TIME transform), so events can't be backdated.
+      allow create: if request.resource.data.ts == request.time
+        && isString(request.resource.data, 'path', 200)
+        && isString(request.resource.data, 'vid', 64)
+        && (isPageview(request.resource.data) || isClick(request.resource.data));
+    }
+  }
+}
