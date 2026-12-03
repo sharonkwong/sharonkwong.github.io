@@ -1,6 +1,7 @@
 import { Box, ChakraProvider, HStack, Text } from "@chakra-ui/react";
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { startAnalytics } from "../analytics/track";
 import theme from "../theme";
 import { INK, MUTED, Panel, RULE, SectionHead } from "./ui";
 
@@ -555,6 +556,8 @@ computed_at      timestamptz  2026-08-02 04:12 UTC`}
     </Box>
   );
 }
+
+startAnalytics();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
